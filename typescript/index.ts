@@ -23,5 +23,29 @@
 // let user: [string, number] = ["Birbal", 21]
 
 
-let c: string[][] = [["apple", "two"], ["apple", "two"]]
-let item: readonly string[] = ["apple"]
+// let c: string[][] = [["apple", "two"], ["apple", "two"]]
+// let item: readonly string[] = ["apple"]
+
+
+// **************************** object ***********************************
+
+let user: {
+    name: string,
+    readonly email?: string,
+    age: number
+}
+
+user = {
+    name: "Birbal",
+    email: "birbalkr@gmail.com",
+    age: 24
+}
+// Optional properties: ?
+user = {
+    name: "Birbal",
+    age: 20
+}
+
+// Readonly properties
+//  Error: Cannot assign to 'email' because it is a read-only property
+user.email = "aditya@gmail.com"
