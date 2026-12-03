@@ -18,4 +18,6 @@ item = [1, 2, 3]
 let item1: Array<string | number>
 item1 = ["apple", 1, 2]
 
-
+// tuple 
+let location: [number, number] = [23.2599, 77.4126];
+let user: [string, number] = ["Birbal", 21]
