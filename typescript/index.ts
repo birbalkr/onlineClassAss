@@ -18,7 +18,7 @@
 // let item1: Array<string | number>
 // item1 = ["apple", 1, 2]
 
-// tuple 
+// tuple
 // let location: [number, number] = [23.2599, 77.4126];
 // let user: [string, number] = ["Birbal", 21]
 
@@ -29,23 +29,42 @@
 
 // **************************** object ***********************************
 
-let user: {
-    name: string,
-    readonly email?: string,
-    age: number
-}
+// let user: {
+//     name: string,
+//     readonly email?: string,
+//     age: number
+// }
 
-user = {
-    name: "Birbal",
-    email: "birbalkr@gmail.com",
-    age: 24
-}
-// Optional properties: ?
-user = {
-    name: "Birbal",
-    age: 20
-}
+// user = {
+//     name: "Birbal",
+//     email: "birbalkr@gmail.com",
+//     age: 24
+// }
+// // Optional properties: ?
+// user = {
+//     name: "Birbal",
+//     age: 20
+// }
 
 // Readonly properties
 //  Error: Cannot assign to 'email' because it is a read-only property
-user.email = "aditya@gmail.com"
+// user.email = "aditya@gmail.com"
+
+
+// Type aliases
+
+type User = {
+    readonly _id: string,
+    name: string,
+    email: string,
+    age: number
+}
+
+let user: User
+
+user = {
+    _id: "123",
+    name: "birbal",
+    email: "birbal@gmail.com",
+    age: 30
+}
