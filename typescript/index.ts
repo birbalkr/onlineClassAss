@@ -71,22 +71,45 @@
 
 // Functions
 
-type User = {
-    _id: string,
-    name: string,
-    email: string,
-    age: number
+// type User = {
+//     _id: string,
+//     name: string,
+//     email: string,
+//     age: number
+// }
+
+
+// // user is taken input and string is return type 
+// function greet(user: User): string {
+//     return `Hello ${user.name}!`
+// }
+
+// // function not return any things void
+// function greet1(user: User): void {
+//     console.log(`Hello ${user.name}!`)
+// }
+
+
+
+// function Optional parameter 
+function greetUser(name: string, age?: number): void {
+    console.log(`Hello, ${name}!`);
+
+    if (age !== undefined) {
+        if (age > 18) {
+            console.log(`you are an adult.`);
+        }
+        else {
+            console.log(`you are not an adult.`);
+        }
+    }
 }
 
+greetUser("birbal", 23)
 
-// user is taken input and string is return type 
-function greet(user: User): string {
-    return `Hello ${user.name}!`
+// function default parameter 
+function greetUserWithDefault(name: string, age: number = 18): void {
+    console.log(`Hello ${name}!, your age is ${age}`);
 }
 
-// function not return any things void
-function greet1(user: User): void {
-    console.log(`Hello ${user.name}!`)
-}
-
-
+greetUserWithDefault("birbal",22)
