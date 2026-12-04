@@ -92,24 +92,35 @@
 
 
 // function Optional parameter 
-function greetUser(name: string, age?: number): void {
-    console.log(`Hello, ${name}!`);
+// function greetUser(name: string, age?: number): void {
+//     console.log(`Hello, ${name}!`);
 
-    if (age !== undefined) {
-        if (age > 18) {
-            console.log(`you are an adult.`);
-        }
-        else {
-            console.log(`you are not an adult.`);
-        }
-    }
-}
+//     if (age !== undefined) {
+//         if (age > 18) {
+//             console.log(`you are an adult.`);
+//         }
+//         else {
+//             console.log(`you are not an adult.`);
+//         }
+//     }
+// }
 
-greetUser("birbal", 23)
+// greetUser("birbal", 23)
 
 // function default parameter 
-function greetUserWithDefault(name: string, age: number = 18): void {
-    console.log(`Hello ${name}!, your age is ${age}`);
+// function greetUserWithDefault(name: string, age: number = 18): void {
+//     console.log(`Hello ${name}!, your age is ${age}`);
+// }
+
+// greetUserWithDefault("birbal",22)
+
+
+
+// Rest parameters
+
+function sumAll(...numbers: number[]) {
+    return numbers.reduce((acc, curr) => acc + curr, 0)
 }
 
-greetUserWithDefault("birbal",22)
+
+console.log(sumAll(2,3,4,5));
