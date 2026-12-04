@@ -53,18 +53,40 @@
 
 // Type aliases
 
+// type User = {
+//     readonly _id: string,
+//     name: string,
+//     email: string,
+//     age: number
+// }
+
+// let user: User
+
+// user = {
+//     _id: "123",
+//     name: "birbal",
+//     email: "birbal@gmail.com",
+//     age: 30
+// }
+
+// Functions
+
 type User = {
-    readonly _id: string,
+    _id: string,
     name: string,
     email: string,
     age: number
 }
 
-let user: User
 
-user = {
-    _id: "123",
-    name: "birbal",
-    email: "birbal@gmail.com",
-    age: 30
+// user is taken input and string is return type 
+function greet(user: User): string {
+    return `Hello ${user.name}!`
 }
+
+// function not return any things void
+function greet1(user: User): void {
+    console.log(`Hello ${user.name}!`)
+}
+
+
