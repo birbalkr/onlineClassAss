@@ -118,9 +118,34 @@
 
 // Rest parameters
 
-function sumAll(...numbers: number[]) {
-    return numbers.reduce((acc, curr) => acc + curr, 0)
-}
+// function sumAll(...numbers: number[]) {
+//     return numbers.reduce((acc, curr) => acc + curr, 0)
+// }
 
 
-console.log(sumAll(2,3,4,5));
+// console.log(sumAll(2,3,4,5));
+
+// ***************** Union & literal types ********************
+
+
+// union
+type Passcode = string | number
+
+// any one value string y number 
+let passcode: Passcode
+passcode = "mypasscode"
+passcode = 12455
+
+
+// Union of literal types
+
+
+// any one value. it's allow only four value define in HttpMethod
+type HttpMethod = "GET" | "POST" | "PUT" | "DELETE"
+let method: HttpMethod
+method = "GET"
+method = "POST"
+method = "DELETE"
+method = "PUT"
+
+
