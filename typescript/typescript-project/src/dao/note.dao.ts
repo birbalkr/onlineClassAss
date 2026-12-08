@@ -3,7 +3,7 @@ import type NoteModel from "../models/notes.model.js"
 import type { Note, NoteDocument } from "../types/note.type.js"
 
 class NoteDao {
-    
+
     private noteModel: typeof NoteModel
 
     async createNote(note: Note): Promise<NoteDocument> {
@@ -11,9 +11,21 @@ class NoteDao {
         return newNote
     }
 
+    async getNoteById(id: string): Promise<NoteDocument | null> {
+        const note = await this.noteModel.findById(id)
+        return note
+    }
+
+    async listNote(): Promise<NoteDocument[]> {
+        const note = await this.noteModel.find()
+        return note
+    }
+
     constructor(noteModel: typeof NoteModel) {
         this.noteModel = noteModel
     }
 }
 
-const noteDao = new NoteDao(noteModel)
+const NoteDaoInstance = new NoteDao(noteModel)
+
+export default NoteDaoInstance
