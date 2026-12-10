@@ -39,6 +39,23 @@ router.post("/", async function (req, res) {
     })
 });
 
+/**
+ * @GET /api/url
+ */
+
+router.get("/", async (req, res) => {
+
+    const allUrl = await urlModel.find()
+
+
+    return res.status(200).json({
+        message: "URLs fetched successfully",
+        data: {
+            allUrl
+        }
+    })
+
+})
 
 
 export default router;
