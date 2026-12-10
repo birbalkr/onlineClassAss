@@ -11,7 +11,7 @@ const urlSchema = new mongoose.Schema(
       required: true,
     },
     clicks: {
-      types: Number,
+      type: Number,
       default: 0,
     },
   },
