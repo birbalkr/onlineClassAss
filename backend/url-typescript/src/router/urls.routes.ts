@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { shortUrlController } from "../controllers/urls.controller.js";
+import { GetAllUrl, getUrlCode, shortUrlController } from "../controllers/urls.controller.js";
 
 
 
@@ -10,7 +10,9 @@ const router = Router()
  * POST /api/url
  */
 
-router.post("/",shortUrlController)
+router.post("/", shortUrlController)
+router.get("/", GetAllUrl)
+router.get("/:code", getUrlCode)
 
 
 

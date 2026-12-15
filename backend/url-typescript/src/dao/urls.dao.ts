@@ -16,6 +16,14 @@ class UrlDao {
         return urls
     }
 
+    async getUrlCode(code: string): Promise<urlDocument | null> {
+        const urls = await this.urlModel.findOneAndUpdate(
+            { shortCode: code },
+            { $inc: { clicks: 1 } },
+            { new: true }
+        )
+        return urls
+    }
 
     constructor(urlModel: typeof UrlModel) {
         this.urlModel = urlModel
