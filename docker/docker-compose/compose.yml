@@ -9,6 +9,8 @@ services:
     environment:
       - MONGO_URL=mongodb://mongo:27017
       - REDIS_URL=redis://redis:6379
+    volumes:
+      - mongo-data:/data/db
 
   mongo:
     image: mongo:9
@@ -30,7 +32,12 @@ services:
       start_period: 30s
     networks:
       - production
+    volumes:
+      - redis-data:/data
 
 networks:
   production:
     driver: bridge
+
+volumes:
+  mongo-data:
