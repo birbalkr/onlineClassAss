@@ -1,10 +1,9 @@
-import express, { json } from 'express'
+import express from "express";
+import urlRoutes from "../routes/url.routes.js";
 
+const app = express();
 
-const app = express()
+app.use(express.json());
+app.use("/api/url", urlRoutes);
 
-app.use(express.json())
-
-
-
-export default app
+export default app;
